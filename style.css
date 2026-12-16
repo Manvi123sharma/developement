@@ -1,0 +1,986 @@
+
+/* =================================
+   01. RESET & VARIABLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #171715;
+    --white: #ffffff;
+    --cream: #f4f1eb;
+    --beige: #e9e2d8;
+    --grey: #77746f;
+    --border: #e5e2dc;
+
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'DM Sans', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--black);
+    background: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.section-padding {
+    padding: 100px 7%;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--grey);
+    margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+    font-weight: 400;
+}
+
+h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.2;
+}
+
+h2 em,
+h1 em {
+    font-weight: 400;
+}
+
+/* =================================
+   02. ANNOUNCEMENT
+================================= */
+
+.announcement {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.announcement span {
+    position: absolute;
+    right: 7%;
+    text-decoration: underline;
+}
+
+/* =================================
+   03. NAVIGATION
+================================= */
+
+.header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.nav-container {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-left a,
+.nav-right a {
+    font-size: 11px;
+    transition: color 0.3s ease;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+    color: #a58a6c;
+}
+
+.logo,
+.footer-logo {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    font-family: var(--body-font);
+}
+
+.logo span,
+.footer-logo span {
+    color: #a58a6c;
+}
+
+/* =================================
+   04. BUTTONS
+================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 17px 25px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-dark {
+    background: var(--black);
+    color: white;
+}
+
+.btn-dark:hover {
+    background: #8c755d;
+}
+
+.btn-light {
+    background: white;
+    color: var(--black);
+}
+
+.btn-light:hover {
+    background: var(--beige);
+}
+
+.btn-outline {
+    border: 1px solid var(--black);
+}
+
+.btn-outline:hover {
+    background: var(--black);
+    color: white;
+}
+
+.text-link {
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 5px;
+}
+
+/* =================================
+   05. HERO
+================================= */
+
+.hero {
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 44% 56%;
+    background: var(--cream);
+}
+
+.hero-content {
+    padding: 100px 8% 80px 16%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.hero-content h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(65px, 7vw, 100px);
+    line-height: 0.99;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 em {
+    color: #91775e;
+}
+
+.hero-description {
+    max-width: 330px;
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-image {
+    min-height: 620px;
+    background:
+        linear-gradient(0deg, rgba(0,0,0,0.2), transparent 30%),
+        url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1400&q=90") center 35%/cover no-repeat;
+    position: relative;
+}
+
+.hero-label {
+    position: absolute;
+    bottom: 25px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* =================================
+   06. SECTION HEADINGS
+================================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+/* =================================
+   07. CATEGORY
+================================= */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    position: relative;
+    overflow: hidden;
+    height: 430px;
+    background: var(--cream);
+}
+
+.category-card img {
+    height: 100%;
+    transition: transform 0.7s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.06);
+}
+
+.category-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.55));
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-info h3 {
+    font-family: var(--heading-font);
+    font-size: 27px;
+}
+
+.category-info span {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   08. PRODUCT CARDS
+================================= */
+
+.products-section {
+    padding-top: 60px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image {
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.product-image img {
+    height: 100%;
+    transition: opacity 0.45s ease, transform 0.7s ease;
+}
+
+.product-image .hover-image {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.product-card:hover .hover-image {
+    opacity: 1;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.04);
+}
+
+.badge {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    left: 15px;
+    background: white;
+    padding: 8px 10px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.badge.sale {
+    background: var(--black);
+    color: white;
+}
+
+.wishlist {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 13px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 22px;
+    transition: background 0.3s;
+}
+
+.wishlist:hover {
+    background: var(--beige);
+}
+
+.quick-add {
+    position: absolute;
+    z-index: 3;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: calc(100% - 24px);
+    padding: 14px;
+    border: none;
+    background: white;
+    color: var(--black);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transform: translateY(70px);
+    opacity: 0;
+    transition: all 0.35s ease;
+}
+
+.product-card:hover .quick-add {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.quick-add:hover {
+    background: var(--black);
+    color: white;
+}
+
+.product-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 17px 0;
+}
+
+.product-details h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.product-details p {
+    font-size: 11px;
+    color: var(--grey);
+}
+
+.product-details strong {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.price {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.price del {
+    color: #999;
+    font-size: 10px;
+}
+
+/* =================================
+   09. NEW ARRIVALS
+================================= */
+
+.new-arrivals {
+    background: var(--cream);
+    padding: 0 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.arrival-image {
+    min-height: 550px;
+    background: url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&q=90") center/cover no-repeat;
+}
+
+.arrival-content {
+    max-width: 460px;
+    padding: 80px 0;
+}
+
+.arrival-content h2 {
+    font-size: clamp(38px, 4vw, 55px);
+    margin-bottom: 25px;
+}
+
+.arrival-content h2 em {
+    color: #91775e;
+}
+
+.arrival-content > p:not(.eyebrow) {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+/* =================================
+   10. COLLECTION
+================================= */
+
+.collection {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.collection-heading h2 {
+    margin-bottom: 30px;
+}
+
+.collection-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.collection-images img {
+    height: 380px;
+}
+
+.collection-images img:last-child {
+    margin-top: 70px;
+}
+
+/* =================================
+   11. PROMOTIONAL BANNER
+================================= */
+
+.promo-banner {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        linear-gradient(rgba(0,0,0,0.38), rgba(0,0,0,0.38)),
+        url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1600&q=90") center 35%/cover no-repeat;
+    color: white;
+}
+
+.promo-content h2 {
+    font-size: clamp(45px, 6vw, 72px);
+    margin-bottom: 30px;
+}
+
+.promo-content .eyebrow {
+    color: white;
+}
+
+/* =================================
+   12. BRAND STORY
+================================= */
+
+.brand-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.story-image img {
+    height: 570px;
+}
+
+.story-content {
+    max-width: 480px;
+}
+
+.story-content h2 {
+    margin-bottom: 25px;
+}
+
+.story-content h2 em {
+    color: #91775e;
+}
+
+.story-content > p:not(.eyebrow) {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.story-content .text-link {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* =================================
+   13. NEWSLETTER
+================================= */
+
+.newsletter {
+    background: var(--cream);
+    text-align: center;
+}
+
+.newsletter h2 {
+    margin-bottom: 15px;
+}
+
+.newsletter > p:not(.eyebrow) {
+    color: var(--grey);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto 15px;
+    border-bottom: 1px solid var(--black);
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 5px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+}
+
+.newsletter-form button {
+    border: none;
+    background: transparent;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.newsletter small {
+    color: var(--grey);
+    font-size: 9px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =================================
+   14. FOOTER
+================================= */
+
+.footer {
+    background: var(--black);
+    color: white;
+    padding: 75px 7% 25px;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 65px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    font-size: 10px;
+    color: #ddd;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.footer-column h4 {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    font-size: 11px;
+    color: #aaa;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover,
+.social-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #3b3b38;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   15. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+
+    .nav-left,
+    .nav-right {
+        gap: 13px;
+    }
+
+    .hero-content {
+        padding-left: 10%;
+    }
+
+    .product-image {
+        height: 310px;
+    }
+
+    .category-card {
+        height: 350px;
+    }
+
+    .brand-story {
+        gap: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .section-padding {
+        padding: 70px 5%;
+    }
+
+    .announcement {
+        font-size: 9px;
+    }
+
+    .announcement span {
+        display: none;
+    }
+
+    .nav-container {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .logo {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-left,
+    .nav-right {
+        gap: 15px;
+    }
+
+    .nav-left a,
+    .nav-right a {
+        font-size: 10px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 75px 8%;
+    }
+
+    .hero-content h1 {
+        font-size: 72px;
+    }
+
+    .hero-image {
+        min-height: 470px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-card:last-child {
+        grid-column: span 2;
+    }
+
+    .category-card {
+        height: 340px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 15px;
+    }
+
+    .product-image {
+        height: 330px;
+    }
+
+    .quick-add {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .new-arrivals {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .arrival-image {
+        min-height: 420px;
+        margin-top: 60px;
+    }
+
+    .arrival-content {
+        padding: 50px 0 65px;
+    }
+
+    .collection {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .collection-images img {
+        height: 330px;
+    }
+
+    .brand-story {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .story-image img {
+        height: 480px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .section-padding {
+        padding: 55px 5%;
+    }
+
+    .nav-left,
+    .nav-right {
+        gap: 10px;
+    }
+
+    .nav-left a,
+    .nav-right a {
+        font-size: 9px;
+    }
+
+    .hero-content h1 {
+        font-size: 62px;
+    }
+
+    .hero-image {
+        min-height: 380px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .section-heading .text-link {
+        font-size: 8px;
+        white-space: nowrap;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card,
+    .category-card:last-child {
+        grid-column: auto;
+        height: 390px;
+    }
+
+    .product-image {
+        height: 240px;
+    }
+
+    .product-details {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .product-details h3 {
+        font-size: 12px;
+    }
+
+    .collection-images img {
+        height: 250px;
+    }
+
+    .collection-images img:last-child {
+        margin-top: 35px;
+    }
+
+    .promo-banner {
+        min-height: 400px;
+        padding: 20px;
+    }
+
+    .promo-content h2 {
+        font-size: 43px;
+    }
+
+    .story-image img {
+        height: 380px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        gap: 10px;
+        border: none;
+    }
+
+    .newsletter-form input {
+        border-bottom: 1px solid var(--black);
+    }
+
+    .newsletter-form button {
+        padding: 15px;
+        background: var(--black);
+        color: white;
+    }
+
+    .footer {
+        padding: 55px 5% 20px;
+    }
+
+    .footer-main {
+        gap: 40px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        line-height: 1.5;
+    }
+}
